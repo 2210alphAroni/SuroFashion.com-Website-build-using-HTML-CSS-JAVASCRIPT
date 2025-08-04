@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SuroFashion</title>
+  <link rel="stylesheet" href="main.css">
+   <!-- Favicon --> 
+  <link rel="icon" type="image/png" href="1_imresizer.jpg" />
+</head>
+<body>
+  
+  <!-- NAVIGATION BAR -->
+  <div class="container">
+    <nav class="sub-container">
+      <a href=""><img style="height: 100px; width: 100%;" src="1.png" alt="Logo" /></a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productlist.html">ProductList</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+      <form class="search-form" action="" method="get">
+        <input type="text" name="search" placeholder="Search..." />
+        <button type="submit">Go</button>
+      </form>
+    </nav>
+  </div>
+
+  <!-- End NAVIGATION BAR -->
+
+  <div class="form-container">
+
+    <label for="">Available Product</label>
+    <select id="confirm" name="confirm" required>
+    <option value="">-- Select Option --</option>
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+    </select>
+    <br>
+
+    <label for="">Name of the Product</label>
+    <input type="text" name="text" placeholder="Name" required>
+
+    <br>
+
+    <label for="">Price of the Product</label>
+    <input type="text" name="text" placeholder="Price" required>
+
+    <br>
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" name="quantity" value="1" min="1" required>
+
+    <br>
+
+    <div class="payment-section">
+        <p>Choose Payment Method:</p>
+        <label><input type="radio" name="payment" value="bkash" required> bKash</label><br>
+        <label><input type="radio" name="payment" value="nagad" required> Nagad</label><br>
+        <label><input type="radio" name="payment" value="card" required> Credit/Debit Card</label>
+      </div>
+
+    <button onclick="makePayment()">Pay Now</button>
+
+    <div class="success-message" id="successMessage">✅ Payment Successful!</div>
+    <div class="error-message" id="errorMessage">⚠️ Please select a payment method.</div>
+  </div>
+
+  <script>
+    function makePayment() {
+      const paymentOptions = document.getElementsByName('payment');
+      let selected = false;
+
+      for (let i = 0; i < paymentOptions.length; i++) {
+        if (paymentOptions[i].checked) {
+          selected = true;
+          break;
+        }
+      }
+
+      if (selected) {
+        document.getElementById('successMessage').style.display = 'block';
+        document.getElementById('errorMessage').style.display = 'none';
+      } else {
+        document.getElementById('successMessage').style.display = 'none';
+        document.getElementById('errorMessage').style.display = 'block';
+      }
+    }
+  </script>
+    </div>
+
+     <!-- FOOTER SECTION -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>The shop<br>for creative<br>brands®</h3>
+      </div>
+      <div class="footer-column">
+        <h4>DHAKA</h4>
+        <p><a href="mailto:pritycse.bd@gmail.com">pritycse.bd@gmail.com</a></p>
+        <p>+8801873174317</p>
+        <p>Mirpur-10</p>
+        <br>
+        <h4>DHAKA</h4>
+        <p><a href="mailto:nabinuri80@gmail.com">nabinuri80@gmail.com</a></p>
+        <p>+880127687830</p>
+        <p>Kawla, Namapara</p>
+      </div>
+      <div class="footer-column">
+        <h4>WANT TO STAY UPDATED?</h4>
+        <p><a href="index.html">Home</a></p>
+        <div class="follow-container">
+        <h4>FOLLOW US</h4>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ronystorys" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
+          <a href="https://github.com/2210alphAroni" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub" /></a>
+          <a href="https://www.linkedin.com/in/nabinur-islam-roni-46b894373" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" /></a>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Developed by <a href="https://github.com/2210alphAroni" target="_blank">Md. Nabinur Islam Roni</a> © 2025</p>
+    </div>
+  </footer>
+  <!-- End FOOTER SECTION -->
+</body>
+</html>

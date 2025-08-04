@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuroFashion</title>
+    <link rel="stylesheet" href="main.css">
+     <!-- Favicon --> 
+  <link rel="icon" type="image/png" href="1_imresizer.jpg" />
+</head>
+<body>
+
+     <!-- NAVIGATION BAR -->
+  <div class="container">
+    <nav class="sub-container">
+      <a href=""><img style="height: 100px; width: 100%;" src="1.png" alt="Logo" /></a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productlist.html">ProductList</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+      <form class="search-form" action="" method="get">
+        <input type="text" name="search" placeholder="Search..." />
+        <button type="submit">Go</button>
+      </form>
+    </nav>
+  </div>
+
+  <!-- End NAVIGATION BAR -->
+
+<div class="settings-container">
+    <h2>Account Settings</h2>
+
+    <form enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="profile-pic">Profile Picture</label>
+        <input type="file" id="profile-pic" name="profile-pic" accept="image/*" onchange="previewImage(event)">
+        <img id="pic-preview" class="profile-pic-preview" src="#" alt="Profile Preview">
+      </div>
+
+      <div class="form-group">
+        <label for="username">Name</label>
+        <input type="text" id="username" name="username" placeholder="Your Name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="password">New Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••">
+      </div>
+
+      <div class="form-group">
+        <label for="notify">Notification Preference</label>
+        <select id="notify" name="notify">
+          <option value="all">All Notifications</option>
+          <option value="email">Email Only</option>
+          <option value="none">Do Not Disturb</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">Save Settings</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function previewImage(event) {
+      const input = event.target;
+      const preview = document.getElementById('pic-preview');
+      const file = input.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  </script>
+
+   <!-- FOOTER SECTION -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>The shop<br>for creative<br>brands®</h3>
+      </div>
+      <div class="footer-column">
+        <h4>DHAKA</h4>
+        <p><a href="mailto:pritycse.bd@gmail.com">pritycse.bd@gmail.com</a></p>
+        <p>+8801873174317</p>
+        <p>Mirpur-10</p>
+        <br>
+        <h4>DHAKA</h4>
+        <p><a href="mailto:nabinuri80@gmail.com">nabinuri80@gmail.com</a></p>
+        <p>+880127687830</p>
+        <p>Kawla, Namapara</p>
+      </div>
+      <div class="footer-column">
+        <h4>WANT TO STAY UPDATED?</h4>
+        <p><a href="index.html">Home</a></p>
+        <div class="follow-container">
+        <h4>FOLLOW US</h4>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/ronystorys" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
+          <a href="https://github.com/2210alphAroni" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub" /></a>
+          <a href="https://www.linkedin.com/in/nabinur-islam-roni-46b894373" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" /></a>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Developed by <a href="https://github.com/2210alphAroni" target="_blank">Md. Nabinur Islam Roni</a> © 2025</p>
+    </div>
+  </footer>
+  <!-- End FOOTER SECTION -->
+    
+</body>
+</html>
